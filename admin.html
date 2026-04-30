@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Lumière</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <aside class="sidebar" id="adminSidebar">
+            <div class="logo">
+                Lumière <span>Admin</span>
+                <button class="mobile-toggle admin-toggle close-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="active" id="nav-dashboard"><a href="javascript:void(0)" onclick="switchAdminTab('dashboard')"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                <li id="nav-products"><a href="javascript:void(0)" onclick="switchAdminTab('products')"><i class="fas fa-cake-candles"></i> Products</a></li>
+                <li id="nav-orders"><a href="javascript:void(0)" onclick="switchAdminTab('orders')"><i class="fas fa-receipt"></i> Orders <span class="msg-count" id="orderCount" style="background: var(--primary-color); color: #000;">0</span></a></li>
+                <li id="nav-users"><a href="javascript:void(0)" onclick="switchAdminTab('users')"><i class="fas fa-users"></i> Users</a></li>
+                <li id="nav-messages"><a href="javascript:void(0)" onclick="switchAdminTab('messages')"><i class="fas fa-envelope"></i> Messages <span class="msg-count" id="msgCount">0</span></a></li>
+                <li id="nav-settings"><a href="javascript:void(0)" onclick="switchAdminTab('settings')"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="index.html"><i class="fas fa-globe"></i> View Site</a></li>
+            </ul>
+        </aside>
+        
+        <main class="admin-main">
+            <!-- Dashboard View -->
+            <div id="view-dashboard">
+                <header class="admin-header">
+                    <div class="admin-header-left">
+                        <button class="mobile-toggle admin-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                        <h2>Admin Dashboard</h2>
+                    </div>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Revenue</h3>
+                            <p id="stat-revenue">₦0</p>
+                        </div>
+                        <div class="stat-chart-mini">
+                            <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+                                <path d="M0,25 Q25,5 50,20 T100,10" fill="none" stroke="var(--primary-color)" stroke-width="2" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users-viewfinder"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Visitors</h3>
+                            <p id="stat-visitors">0</p>
+                        </div>
+                        <div class="stat-chart-mini">
+                            <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+                                <path d="M0,20 Q20,25 40,10 T80,15 T100,5" fill="none" stroke="#3498db" stroke-width="2" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-box-open"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Orders</h3>
+                            <p id="stat-orders">0</p>
+                        </div>
+                        <div class="stat-chart-mini">
+                            <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+                                <path d="M0,28 L20,20 L40,25 L60,10 L80,15 L100,2" fill="none" stroke="#e67e22" stroke-width="2" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card main-chart">
+                        <div class="card-header">
+                            <h3>Sales Performance</h3>
+                            <select class="admin-select">
+                                <option>Weekly</option>
+                                <option>Monthly</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <svg viewBox="0 0 800 300" class="performance-chart">
+                                <defs>
+                                    <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="var(--primary-color)" stop-opacity="0.2" />
+                                        <stop offset="100%" stop-color="var(--primary-color)" stop-opacity="0" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M0,250 Q100,150 200,220 T400,100 T600,180 T800,50 L800,300 L0,300 Z" fill="url(#chartGradient)" />
+                                <path d="M0,250 Q100,150 200,220 T400,100 T600,180 T800,50" fill="none" stroke="var(--primary-color)" stroke-width="3" />
+                                <circle cx="200" cy="220" r="5" fill="var(--primary-color)" />
+                                <circle cx="400" cy="100" r="5" fill="var(--primary-color)" />
+                                <circle cx="600" cy="180" r="5" fill="var(--primary-color)" />
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card recent-activity">
+                        <div class="card-header">
+                            <h3>Recent Activity</h3>
+                        </div>
+                        <div class="activity-list" id="dashboard-activity">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders View -->
+            <div id="view-orders" style="display: none;">
+                <header class="admin-header">
+                    <div class="admin-header-left">
+                        <button class="mobile-toggle admin-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                        <h2>Order Management</h2>
+                    </div>
+                </header>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Proof</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-order-list">
+                            <!-- Dynamic list -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="view-settings" style="display: none;">
+                <header class="admin-header">
+                    <div class="admin-header-left">
+                        <button class="mobile-toggle admin-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                        <h2>Business Settings</h2>
+                    </div>
+                </header>
+                <div class="dashboard-card" style="max-width: 600px;">
+                    <h3>Bank Account Details</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">These details will be shown to users during checkout.</p>
+                    <form id="bankDetailsForm" onsubmit="saveBankDetails(event)">
+                        <div class="form-group">
+                            <label>Bank Name</label>
+                            <input type="text" id="bankName" required placeholder="e.g. GTBank">
+                        </div>
+                        <div class="form-group">
+                            <label>Account Number</label>
+                            <input type="text" id="accNumber" required placeholder="10-digit number">
+                        </div>
+                        <div class="form-group">
+                            <label>Account Name</label>
+                            <input type="text" id="accName" required placeholder="Full name on account">
+                        </div>
+                        <button type="submit" class="btn-primary">Update Account Details</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Users View -->
+            <div id="view-users" style="display: none;">
+                <header class="admin-header">
+                    <div class="admin-header-left">
+                        <button class="mobile-toggle admin-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                        <h2>User Management</h2>
+                    </div>
+                </header>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Status</th>
+                                <th>Last Visit</th>
+                                <th>Total Spent (₦)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-user-list">
+                            <!-- Dynamic list -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Products View -->
+            <div id="view-products" style="display: none;">
+                <header class="admin-header">
+                    <div class="admin-header-left">
+                        <button class="mobile-toggle admin-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                        <h2>Product Management</h2>
+                    </div>
+                    <button class="btn-primary" onclick="openAddModal()"><i class="fas fa-plus"></i> Add New Cake</button>
+                </header>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Price (₦)</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-cake-list">
+                            <!-- Dynamic list -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Messages View (Professional Chat UI) -->
+            <div id="view-messages" style="display: none;">
+                <header class="admin-header">
+                    <div class="admin-header-left">
+                        <button class="mobile-toggle admin-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                        <h2>Customer Support Chat</h2>
+                    </div>
+                </header>
+                
+                <div class="admin-chat-container">
+                    <div class="chat-sidebar">
+                        <div class="chat-list-header">Active Conversations</div>
+                        <div class="user-list" id="admin-user-list">
+                            <!-- User list will be injected here -->
+                        </div>
+                    </div>
+                    
+                    <div class="chat-main" id="chat-main-view">
+                        <div id="no-chat-selected" style="flex: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; color: var(--text-secondary);">
+                            <i class="fas fa-comments" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.2;"></i>
+                            <p>Select a conversation to start chatting</p>
+                        </div>
+                        
+                        <div id="active-chat" style="display: none; flex: 1; flex-direction: column;">
+                            <div class="chat-main-header">
+                                <div class="user-avatar" id="active-user-avatar">U</div>
+                                <div class="user-info">
+                                    <h5 id="active-user-name">Customer Name</h5>
+                                    <p style="color: #2ecc71;">Online</p>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-main-messages" id="admin-chat-history">
+                                <!-- Chat messages will be injected here -->
+                            </div>
+                            
+                            <form class="chat-input-area" onsubmit="handleAdminReply(event)">
+                                <input type="text" id="adminReplyMsg" placeholder="Type your reply..." required>
+                                <button type="submit" class="btn-primary">Send <i class="fas fa-paper-plane" style="margin-left: 5px;"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="cakeModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Cake</h3>
+                <button class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="cakeForm" class="modal-form">
+                <input type="hidden" id="cakeId">
+                <div class="form-group">
+                    <label>Cake Name</label>
+                    <input type="text" id="cakeName" required placeholder="e.g. Velvet Dream">
+                </div>
+                <div class="form-group">
+                    <label>Price ($)</label>
+                    <input type="number" id="cakePrice" required placeholder="e.g. 65">
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="text" id="cakeImage" required placeholder="assets/cake1.png">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="cakeDesc" rows="3" required placeholder="Short description..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-100">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Custom Confirm Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal confirm-modal">
+            <h3 id="confirmTitle">Are you sure?</h3>
+            <p id="confirmMessage">This action cannot be undone.</p>
+            <div class="confirm-btns">
+                <button class="btn-outline" onclick="closeConfirmModal()">Cancel</button>
+                <button class="btn-primary" id="confirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
