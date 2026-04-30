@@ -5,10 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | Lumière</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="admin-body">
+    <!-- Page Loader -->
+    <div id="pageLoader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 1000000; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+        <div class="loader-spinner" style="width: 60px; height: 60px; border: 3px solid rgba(46, 204, 113, 0.1); border-top-color: var(--primary-color); border-radius: 50%; animation: spin 1s ease-in-out infinite;"></div>
+        <div style="margin-top: 20px; font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #fff; letter-spacing: 4px; text-transform: uppercase;">Lumière Admin</div>
+    </div>
     <div class="admin-layout">
         <aside class="sidebar" id="adminSidebar">
             <div class="logo">
@@ -102,8 +107,9 @@
                     </div>
                     
                     <div class="dashboard-card recent-activity">
-                        <div class="card-header">
+                        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
                             <h3>Recent Activity</h3>
+                            <button onclick="clearActivities()" style="background: none; border: 1px solid var(--border-color); color: var(--text-secondary); padding: 5px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.color='#e74c3c'; this.style.borderColor='#e74c3c'" onmouseout="this.style.color='var(--text-secondary)'; this.style.borderColor='var(--border-color)'"><i class="fas fa-trash-alt"></i> Clear Log</button>
                         </div>
                         <div class="activity-list" id="dashboard-activity">
                             <!-- Injected by JS -->
@@ -147,24 +153,61 @@
                         <h2>Business Settings</h2>
                     </div>
                 </header>
-                <div class="dashboard-card" style="max-width: 600px;">
-                    <h3>Bank Account Details</h3>
-                    <p style="color: var(--text-secondary); margin-bottom: 20px;">These details will be shown to users during checkout.</p>
-                    <form id="bankDetailsForm" onsubmit="saveBankDetails(event)">
-                        <div class="form-group">
-                            <label>Bank Name</label>
-                            <input type="text" id="bankName" required placeholder="e.g. GTBank">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                    <div class="dashboard-card">
+                        <h3>Bank Account Details</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">These details will be shown to users during checkout.</p>
+                        <form id="bankDetailsForm" onsubmit="saveBankDetails(event)">
+                            <div class="form-group">
+                                <label>Bank Name</label>
+                                <input type="text" id="bankName" required placeholder="e.g. GTBank">
+                            </div>
+                            <div class="form-group">
+                                <label>Account Number</label>
+                                <input type="text" id="accNumber" required placeholder="10-digit number">
+                            </div>
+                            <div class="form-group">
+                                <label>Account Name</label>
+                                <input type="text" id="accName" required placeholder="Full name on account">
+                            </div>
+                            <button type="submit" class="btn-primary">Update Account Details</button>
+                        </form>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Operational Status</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">Control public access to the storefront.</p>
+                        <div style="background: rgba(255,255,255,0.02); padding: 25px; border-radius: 15px; border: 1px solid var(--border-color);">
+                            <h4 id="maintenanceStatus" style="margin-bottom: 15px; font-size: 1.2rem;">Status: Live</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 25px;">Toggle maintenance mode to restrict storefront access while updating products or making changes.</p>
+                            <button id="maintenanceBtn" onclick="toggleMaintenance()" class="btn-primary w-100" style="background: #e74c3c;">Enable Maintenance</button>
                         </div>
-                        <div class="form-group">
-                            <label>Account Number</label>
-                            <input type="text" id="accNumber" required placeholder="10-digit number">
-                        </div>
-                        <div class="form-group">
-                            <label>Account Name</label>
-                            <input type="text" id="accName" required placeholder="Full name on account">
-                        </div>
-                        <button type="submit" class="btn-primary">Update Account Details</button>
-                    </form>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>Announcement Broadcast</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">Push a live notification bar to all users.</p>
+                        <form id="announcementForm" onsubmit="saveAnnouncement(event)">
+                            <div class="form-group">
+                                <label>Announcement Message</label>
+                                <textarea id="announcementMsg" rows="3" placeholder="e.g. 20% off all wedding cakes this weekend! Use code LUX20." style="width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); border-radius: 10px; color: var(--text-primary); resize: vertical; margin-bottom: 15px;"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Broadcast Style</label>
+                                <select id="announcementType" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); border-radius: 10px; color: var(--text-primary); margin-bottom: 15px;">
+                                    <option value="success">Elite Success (Emerald)</option>
+                                    <option value="warning">Urgent Warning (Amber)</option>
+                                    <option value="info">General Info (Sapphire)</option>
+                                    <option value="luxury">Luxury Gold (Gold)</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                                <input type="checkbox" id="announcementActive" style="width: 20px; height: 20px; accent-color: var(--primary-color);">
+                                <label for="announcementActive" style="margin: 0; font-weight: 500;">Activate Live Broadcast</label>
+                            </div>
+                            <button type="submit" class="btn-primary w-100">Update Broadcast</button>
+                        </form>
+                    </div>
                 </div>
             </div>
 

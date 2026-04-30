@@ -116,6 +116,15 @@ function renderActivities() {
     });
 }
 
+function clearActivities() {
+    showConfirmModal('Clear Activity Log', 'Are you sure you want to permanently delete all recent activity logs?', () => {
+        activities = [];
+        localStorage.removeItem('activities');
+        renderActivities();
+        showToast("Activity log cleared successfully.");
+    });
+}
+
 // Custom Confirm Modal
 let confirmCallback = null;
 
@@ -393,6 +402,118 @@ function saveBankDetails(event) {
     logActivity("Admin updated bank account details", 'info');
 }
 
+// MAINTENANCE LOGIC
+let maintenanceMode = JSON.parse(localStorage.getItem('maintenanceMode')) || false;
+
+function toggleMaintenance() {
+    maintenanceMode = !maintenanceMode;
+    localStorage.setItem('maintenanceMode', JSON.stringify(maintenanceMode));
+    updateMaintenanceUI();
+    logActivity(`Maintenance mode ${maintenanceMode ? 'enabled' : 'disabled'}`, 'info');
+    showToast(`Storefront is now ${maintenanceMode ? 'offline' : 'live'}`);
+}
+
+function updateMaintenanceUI() {
+    // Update Admin UI
+    const statusText = document.getElementById('maintenanceStatus');
+    const btn = document.getElementById('maintenanceBtn');
+    if (statusText && btn) {
+        if (maintenanceMode) {
+            statusText.innerText = "Status: Maintenance Mode (Offline)";
+            statusText.style.color = "#e74c3c";
+            btn.innerText = "Disable Maintenance";
+            btn.style.background = "var(--primary-color)";
+        } else {
+            statusText.innerText = "Status: Live";
+            statusText.style.color = "var(--text-primary)";
+            btn.innerText = "Enable Maintenance";
+            btn.style.background = "#e74c3c";
+        }
+    }
+
+    // Update Storefront UI
+    const overlay = document.getElementById('maintenanceOverlay');
+    if (overlay && !window.location.pathname.includes('admin.html')) {
+        overlay.style.display = maintenanceMode ? 'flex' : 'none';
+        document.body.style.overflow = maintenanceMode ? 'hidden' : 'auto';
+    }
+}
+
+// ANNOUNCEMENT LOGIC
+let announcementData = JSON.parse(localStorage.getItem('announcementData')) || { text: '', active: false, type: 'success' };
+
+function saveAnnouncement(event) {
+    event.preventDefault();
+    const msg = document.getElementById('announcementMsg').value;
+    const active = document.getElementById('announcementActive').checked;
+    const type = document.getElementById('announcementType').value;
+    
+    announcementData = { text: msg, active: active, type: type };
+    localStorage.setItem('announcementData', JSON.stringify(announcementData));
+    updateAnnouncementUI();
+    showToast("Broadcast updated successfully!");
+    logActivity(`Admin updated global announcement`, 'info');
+}
+
+function updateAnnouncementUI() {
+    // Admin Side (Settings Form)
+    const msgInput = document.getElementById('announcementMsg');
+    const activeCheck = document.getElementById('announcementActive');
+    const typeSelect = document.getElementById('announcementType');
+    if (msgInput && activeCheck && typeSelect) {
+        msgInput.value = announcementData.text;
+        activeCheck.checked = announcementData.active;
+        typeSelect.value = announcementData.type || 'success';
+    }
+
+    // Storefront Side (Global Bar)
+    const globalBar = document.getElementById('globalAnnouncement');
+    const textSpan = document.getElementById('announcementText');
+    if (globalBar && textSpan && !window.location.pathname.includes('admin.html')) {
+        if (announcementData.active && announcementData.text.trim() !== '') {
+            textSpan.innerText = announcementData.text;
+            
+            // Apply Dynamic Styling based on type
+            let bg, color, icon;
+            switch(announcementData.type) {
+                case 'warning':
+                    bg = 'linear-gradient(90deg, #f39c12, #e67e22)';
+                    color = '#000';
+                    icon = '<i class="fas fa-exclamation-triangle" style="margin-right: 10px;"></i>';
+                    break;
+                case 'info':
+                    bg = 'linear-gradient(90deg, #3498db, #2980b9)';
+                    color = '#fff';
+                    icon = '<i class="fas fa-info-circle" style="margin-right: 10px;"></i>';
+                    break;
+                case 'luxury':
+                    bg = 'linear-gradient(90deg, #d4af37, #aa841e)';
+                    color = '#000';
+                    icon = '<i class="fas fa-crown" style="margin-right: 10px;"></i>';
+                    break;
+                default: // success
+                    bg = 'linear-gradient(90deg, var(--primary-color), #27ae60)';
+                    color = '#000';
+                    icon = '<i class="fas fa-bullhorn" style="margin-right: 10px;"></i>';
+            }
+            
+            globalBar.style.background = bg;
+            globalBar.style.color = color;
+            textSpan.innerHTML = icon + `<span>${announcementData.text}</span>`;
+            globalBar.style.display = 'block';
+            
+            // Auto-Marquee for long text
+            if (announcementData.text.length > 80) {
+                globalBar.classList.add('marquee-active');
+            } else {
+                globalBar.classList.remove('marquee-active');
+            }
+        } else {
+            globalBar.style.display = 'none';
+        }
+    }
+}
+
 // OTHER FUNCTIONS
 async function fetchApiCakes() {
     try {
@@ -434,6 +555,17 @@ function updateAllCakes() {
 function renderCustomerCakes() {
     const grid = document.getElementById('customer-cake-grid');
     if (!grid) return;
+    
+    if (filteredCakes.length === 0 && apiCakes.length === 0) {
+        grid.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 100px 0;">
+                <div class="loader-spinner" style="width: 40px; height: 40px; border: 2px solid rgba(46, 204, 113, 0.1); border-top-color: var(--primary-color); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;"></div>
+                <p style="color: var(--text-secondary); font-family: 'Chewy', cursive;">Preparing our signature collection...</p>
+            </div>
+        `;
+        return;
+    }
+
     grid.innerHTML = '';
     if (filteredCakes.length === 0) {
         grid.innerHTML = '<p class="no-results">No cakes found matching your search.</p>';
@@ -441,19 +573,43 @@ function renderCustomerCakes() {
     }
     filteredCakes.forEach(cake => {
         grid.innerHTML += `
-            <div class="cake-card animate-on-scroll">
+            <div class="cake-card animate-on-scroll" style="cursor: pointer;" onclick="openProductModal('${cake.id}')">
                 <img src="${cake.image}" alt="${cake.name}" class="cake-image" onerror="this.src='https://via.placeholder.com/300x300?text=Cake'">
                 <div class="cake-info">
                     <h3 class="cake-title">${cake.name}</h3>
                     <p class="cake-desc">${cake.description}</p>
                     <div class="cake-bottom">
                         <span class="cake-price">₦${cake.price.toLocaleString()}</span>
-                        <button class="btn-primary" onclick="addToCart('${cake.id}')">Add to Cart</button>
+                        <button class="btn-primary" onclick="event.stopPropagation(); addToCart('${cake.id}')">Add to Cart</button>
                     </div>
                 </div>
             </div>
         `;
     });
+}
+
+function openProductModal(id) {
+    const cake = [...localCakes, ...apiCakes].find(c => c.id == id);
+    if (!cake) return;
+    
+    document.getElementById('modalProductImage').src = cake.image;
+    document.getElementById('modalProductTitle').innerText = cake.name;
+    document.getElementById('modalProductPrice').innerText = `₦${cake.price.toLocaleString()}`;
+    document.getElementById('modalProductDesc').innerText = cake.description;
+    
+    const addBtn = document.getElementById('modalAddToCartBtn');
+    addBtn.onclick = () => {
+        addToCart(cake.id);
+        closeProductModal();
+    };
+    
+    const modal = document.getElementById('productModal');
+    if (modal) modal.classList.add('active');
+}
+
+function closeProductModal() {
+    const modal = document.getElementById('productModal');
+    if (modal) modal.classList.remove('active');
 }
 
 function renderAdminCakes() {
@@ -833,13 +989,26 @@ window.addEventListener('storage', (e) => {
     if (e.key === 'orders') { orders = JSON.parse(e.newValue); renderOrders(); updateDashboardStats(); }
     if (e.key === 'bankDetails') { bankDetails = JSON.parse(e.newValue); }
     if (e.key === 'cakes') { localCakes = JSON.parse(e.newValue); updateAllCakes(); }
+    if (e.key === 'maintenanceMode') { maintenanceMode = JSON.parse(e.newValue); updateMaintenanceUI(); }
+    if (e.key === 'announcementData') { announcementData = JSON.parse(e.newValue); updateAnnouncementUI(); }
 });
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Hide Page Loader
+    const loader = document.getElementById('pageLoader');
+    if (loader) {
+        setTimeout(() => {
+            loader.classList.add('loader-fade-out');
+            setTimeout(() => loader.remove(), 600);
+        }, 800);
+    }
+
     fetchApiCakes(); 
     trackVisit(); 
     updateAuthUI(); 
     renderActivities();
+    updateMaintenanceUI();
+    updateAnnouncementUI();
 
     // Smooth Scroll for all internal links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -863,5 +1032,38 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
         });
+    });
+
+    // Global Click-Away Listener
+    document.addEventListener('click', (e) => {
+        // Mobile Nav
+        const navLinks = document.getElementById('navLinks');
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        if (navLinks && navLinks.classList.contains('active')) {
+            if (!navLinks.contains(e.target) && (!mobileToggle || !mobileToggle.contains(e.target))) {
+                navLinks.classList.remove('active');
+            }
+        }
+        
+        // Cart Sidebar
+        const cartSidebar = document.getElementById('cartSidebar');
+        if (cartSidebar && cartSidebar.classList.contains('active')) {
+            if (!cartSidebar.contains(e.target) && !e.target.closest('.cart-nav')) {
+                cartSidebar.classList.remove('active');
+            }
+        }
+        
+        // Modals (Auth, Checkout, Product)
+        if (e.target.classList.contains('modal-overlay')) {
+            if (e.target.id === 'authModal') closeAuthModal();
+            else if (e.target.id === 'checkoutModal') {
+                if (typeof closeCheckoutModal === 'function') closeCheckoutModal();
+                else e.target.classList.remove('active');
+            }
+            else if (e.target.id === 'productModal') closeProductModal();
+            else if (e.target.id === 'cakeModal') closeModal(); // admin
+            else if (e.target.id === 'confirmModal') closeConfirmModal(); // admin
+            else e.target.classList.remove('active'); // fallback
+        }
     });
 });
