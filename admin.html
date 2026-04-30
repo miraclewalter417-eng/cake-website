@@ -10,9 +10,9 @@
 </head>
 <body class="admin-body">
     <!-- Page Loader -->
-    <div id="pageLoader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 1000000; display: flex; align-items: center; justify-content: center; flex-direction: column;">
-        <div class="loader-spinner" style="width: 60px; height: 60px; border: 3px solid rgba(46, 204, 113, 0.1); border-top-color: var(--primary-color); border-radius: 50%; animation: spin 1s ease-in-out infinite;"></div>
-        <div style="margin-top: 20px; font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #fff; letter-spacing: 4px; text-transform: uppercase;">Lumière Admin</div>
+    <div id="pageLoader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); z-index: 1000000; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+        <div class="loader-spinner" style="width: 60px; height: 60px; border: 3px solid rgba(127, 85, 57, 0.1); border-top-color: var(--primary-color); border-radius: 50%; animation: spin 1s ease-in-out infinite;"></div>
+        <div style="margin-top: 20px; font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--text-primary); letter-spacing: 4px; text-transform: uppercase;">Lumière Admin</div>
     </div>
     <div class="admin-layout">
         <aside class="sidebar" id="adminSidebar">
@@ -23,7 +23,7 @@
             <ul class="sidebar-nav">
                 <li class="active" id="nav-dashboard"><a href="javascript:void(0)" onclick="switchAdminTab('dashboard')"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
                 <li id="nav-products"><a href="javascript:void(0)" onclick="switchAdminTab('products')"><i class="fas fa-cake-candles"></i> Products</a></li>
-                <li id="nav-orders"><a href="javascript:void(0)" onclick="switchAdminTab('orders')"><i class="fas fa-receipt"></i> Orders <span class="msg-count" id="orderCount" style="background: var(--primary-color); color: #000;">0</span></a></li>
+                <li id="nav-orders"><a href="javascript:void(0)" onclick="switchAdminTab('orders')"><i class="fas fa-receipt"></i> Orders <span class="msg-count" id="orderCount" style="background: var(--primary-color); color: #fff;">0</span></a></li>
                 <li id="nav-users"><a href="javascript:void(0)" onclick="switchAdminTab('users')"><i class="fas fa-users"></i> Users</a></li>
                 <li id="nav-messages"><a href="javascript:void(0)" onclick="switchAdminTab('messages')"><i class="fas fa-envelope"></i> Messages <span class="msg-count" id="msgCount">0</span></a></li>
                 <li id="nav-settings"><a href="javascript:void(0)" onclick="switchAdminTab('settings')"><i class="fas fa-cog"></i> Settings</a></li>
@@ -290,11 +290,16 @@
                         
                         <div id="active-chat" style="display: none; flex: 1; flex-direction: column;">
                             <div class="chat-main-header">
-                                <div class="user-avatar" id="active-user-avatar">U</div>
-                                <div class="user-info">
-                                    <h5 id="active-user-name">Customer Name</h5>
-                                    <p style="color: #2ecc71;">Online</p>
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <div class="user-avatar" id="active-user-avatar">U</div>
+                                    <div class="user-info">
+                                        <h5 id="active-user-name">Customer Name</h5>
+                                        <p style="color: #2ecc71;">Online</p>
+                                    </div>
                                 </div>
+                                <button class="btn-icon" onclick="deleteChatUser(activeChatUserId)" title="Delete Conversation" style="background: rgba(231, 76, 60, 0.1); color: #e74c3c; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
                             </div>
                             
                             <div class="chat-main-messages" id="admin-chat-history">
@@ -353,6 +358,23 @@
             <div class="confirm-btns">
                 <button class="btn-outline" onclick="closeConfirmModal()">Cancel</button>
                 <button class="btn-primary" id="confirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Proof of Payment Modal -->
+    <div class="modal-overlay" id="proofModal">
+        <div class="modal" style="max-width: 600px; padding: 20px; text-align: center;">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="margin: 0; font-family: var(--font-heading);">Payment Verification</h3>
+                <button class="btn-icon" onclick="closeProofModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div style="background: #f9f9f9; padding: 10px; border-radius: 15px; border: 1px dashed var(--border-color);">
+                <img id="proofFullImg" src="" alt="Proof of Payment" style="width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            </div>
+            <div style="margin-top: 20px;">
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">Please verify that the amount on this receipt matches the order total before confirming.</p>
+                <button class="btn-primary w-100" onclick="closeProofModal()">Done Reviewing</button>
             </div>
         </div>
     </div>

@@ -150,6 +150,21 @@ function closeConfirmModal() {
     confirmCallback = null;
 }
 
+function togglePasswordVisibility(inputId, iconEl) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    
+    if (input.type === 'password') {
+        input.type = 'text';
+        iconEl.classList.remove('fa-eye');
+        iconEl.classList.add('fa-eye-slash');
+    } else {
+        input.type = 'password';
+        iconEl.classList.remove('fa-eye-slash');
+        iconEl.classList.add('fa-eye');
+    }
+}
+
 // AUTH LOGIC
 function openAuthModal() {
     const modal = document.getElementById('authModal');
@@ -356,7 +371,11 @@ function renderOrders() {
                 <td><code>${order.id}</code></td>
                 <td><strong>${order.userName}</strong></td>
                 <td>₦${order.amount.toLocaleString()}</td>
-                <td><img src="${order.proof}" class="proof-img-thumb" onclick="window.open(this.src)"></td>
+                <td>
+                    <button class="btn-icon" onclick="viewProof('${order.proof}')" title="View Proof">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </td>
                 <td><span class="status-badge" style="background: ${order.status === 'Confirmed' ? 'rgba(46,204,113,0.1)' : 'rgba(230,126,34,0.1)'}; color: ${order.status === 'Confirmed' ? '#2ecc71' : '#e67e22'}">${order.status}</span></td>
                 <td>
                     ${order.status === 'Pending' ? `<button class="btn-primary" style="padding: 5px 10px; font-size: 0.8rem;" onclick="confirmOrder('${order.id}')">Confirm</button>` : '<i class="fas fa-check-double" style="color: #2ecc71"></i>'}
@@ -387,6 +406,20 @@ function confirmOrder(id) {
         renderOrders();
         updateDashboardStats();
     }
+}
+
+function viewProof(url) {
+    const modal = document.getElementById('proofModal');
+    const img = document.getElementById('proofFullImg');
+    if (modal && img) {
+        img.src = url;
+        modal.classList.add('active');
+    }
+}
+
+function closeProofModal() {
+    const modal = document.getElementById('proofModal');
+    if (modal) modal.classList.remove('active');
 }
 
 // SETTINGS LOGIC
@@ -469,9 +502,12 @@ function updateAnnouncementUI() {
     // Storefront Side (Global Bar)
     const globalBar = document.getElementById('globalAnnouncement');
     const textSpan = document.getElementById('announcementText');
+    const navbar = document.querySelector('.navbar');
+
     if (globalBar && textSpan && !window.location.pathname.includes('admin.html')) {
         if (announcementData.active && announcementData.text.trim() !== '') {
             textSpan.innerText = announcementData.text;
+            document.body.classList.add('announcement-active');
             
             // Apply Dynamic Styling based on type
             let bg, color, icon;
@@ -487,11 +523,11 @@ function updateAnnouncementUI() {
                     icon = '<i class="fas fa-info-circle" style="margin-right: 10px;"></i>';
                     break;
                 case 'luxury':
-                    bg = 'linear-gradient(90deg, #d4af37, #aa841e)';
+                    bg = 'linear-gradient(90deg, #f1c40f, #f39c12)';
                     color = '#000';
                     icon = '<i class="fas fa-crown" style="margin-right: 10px;"></i>';
                     break;
-                default: // success
+                default: // Emerald Success
                     bg = 'linear-gradient(90deg, var(--primary-color), #27ae60)';
                     color = '#000';
                     icon = '<i class="fas fa-bullhorn" style="margin-right: 10px;"></i>';
@@ -504,12 +540,17 @@ function updateAnnouncementUI() {
             
             // Auto-Marquee for long text
             if (announcementData.text.length > 80) {
-                globalBar.classList.add('marquee-active');
+                textSpan.style.display = 'inline-block';
+                textSpan.style.whiteSpace = 'nowrap';
+                textSpan.style.animation = 'marquee 20s linear infinite';
+                globalBar.style.overflow = 'hidden';
             } else {
-                globalBar.classList.remove('marquee-active');
+                textSpan.style.display = 'inline-block';
+                textSpan.style.animation = 'none';
             }
         } else {
             globalBar.style.display = 'none';
+            document.body.classList.remove('announcement-active');
         }
     }
 }
@@ -830,6 +871,7 @@ function renderChatUI() {
                 <div class="user-item ${activeChatUserId === conv.userId ? 'active' : ''}" onclick="switchChat('${conv.userId}')">
                     <div class="user-avatar">${conv.userName.charAt(0)}</div>
                     <div class="user-info"><h5>${conv.userName}</h5><p>${conv.lastMsg}</p></div>
+                    <button onclick="event.stopPropagation(); deleteChatUser('${conv.userId}')" style="background:none; border:none; color: #e74c3c; opacity:0.6; cursor:pointer; padding: 5px;" title="Delete Chat"><i class="fas fa-trash"></i></button>
                 </div>`;
         });
         if (msgCount) msgCount.innerText = Object.keys(conversations).length;
@@ -861,6 +903,39 @@ function switchChat(userId) {
     renderChatUI();
 }
 
+function handleAdminReply(e) {
+    e.preventDefault();
+    const input = document.getElementById('adminReplyMsg');
+    if (!input.value.trim() || !activeChatUserId) return;
+
+    const newMsg = {
+        id: Date.now(),
+        userId: activeChatUserId,
+        sender: 'admin',
+        text: input.value,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+    messages.push(newMsg);
+    localStorage.setItem('chatMessages', JSON.stringify(messages));
+    input.value = '';
+    renderChatUI();
+}
+
+function deleteChatUser(userId) {
+    showConfirmModal('Delete Conversation', 'Are you sure you want to delete this chat?', () => {
+        messages = messages.filter(m => m.userId !== userId);
+        if (activeChatUserId === userId) {
+            activeChatUserId = null;
+            document.getElementById('active-chat').style.display = 'none';
+            document.getElementById('no-chat-selected').style.display = 'flex';
+        }
+        localStorage.setItem('chatMessages', JSON.stringify(messages));
+        renderChatUI();
+        showToast("Conversation deleted.", 'error');
+        logActivity(`Deleted chat for user: ${userId}`, 'info');
+    });
+}
+
 function switchAdminTab(tabName) {
     document.querySelectorAll('.sidebar-nav li').forEach(li => li.classList.remove('active'));
     const nav = document.getElementById(`nav-${tabName}`);
@@ -878,6 +953,9 @@ function switchAdminTab(tabName) {
         document.getElementById('bankName').value = bankDetails.name;
         document.getElementById('accNumber').value = bankDetails.accNumber;
         document.getElementById('accName').value = bankDetails.accName;
+        document.getElementById('announcementMsg').value = announcementData.text;
+        document.getElementById('announcementActive').checked = announcementData.active;
+        document.getElementById('announcementType').value = announcementData.type || 'success';
     }
 }
 
@@ -937,7 +1015,19 @@ function saveAndRender() { localStorage.setItem('cakes', JSON.stringify(localCak
 
 function toggleMenu() {
     const navLinks = document.getElementById('navLinks');
-    if (navLinks) navLinks.classList.toggle('active');
+    const toggleBtn = document.querySelector('.mobile-toggle i');
+    if (navLinks) {
+        navLinks.classList.toggle('active');
+        if (toggleBtn) {
+            if (navLinks.classList.contains('active')) {
+                toggleBtn.classList.remove('fa-bars');
+                toggleBtn.classList.add('fa-times');
+            } else {
+                toggleBtn.classList.remove('fa-times');
+                toggleBtn.classList.add('fa-bars');
+            }
+        }
+    }
 }
 function toggleSidebar() {
     const sidebar = document.getElementById('adminSidebar');
@@ -1039,9 +1129,14 @@ document.addEventListener('DOMContentLoaded', () => {
         // Mobile Nav
         const navLinks = document.getElementById('navLinks');
         const mobileToggle = document.querySelector('.mobile-toggle');
+        const toggleBtn = document.querySelector('.mobile-toggle i');
         if (navLinks && navLinks.classList.contains('active')) {
             if (!navLinks.contains(e.target) && (!mobileToggle || !mobileToggle.contains(e.target))) {
                 navLinks.classList.remove('active');
+                if (toggleBtn) {
+                    toggleBtn.classList.remove('fa-times');
+                    toggleBtn.classList.add('fa-bars');
+                }
             }
         }
         
