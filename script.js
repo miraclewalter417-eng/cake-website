@@ -43,6 +43,14 @@ let activities = JSON.parse(localStorage.getItem('activities')) || [
 ];
 let activeChatUserId = null;
 let tempProofImage = null;
+let ceoData = JSON.parse(localStorage.getItem('ceoData')) || {
+    name: "Isabella Lumière",
+    title: "Founder & Master Pâtissier",
+    quote: "A cake is more than a dessert; it's a silent guest that carries the soul of your celebration.",
+    bio: "Since our inception in 2012, my mission has been to bridge the gap between fine art and confectionery. Every recipe we develop and every flourish of buttercream is a testament to our commitment to artisanal perfection and the pursuit of sweetness in its purest form.",
+    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800",
+    signature: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Signature_of_Mary_Wollstonecraft.svg/1024px-Signature_of_Mary_Wollstonecraft.svg.png"
+};
 
 // Guest Identification
 let currentGuestId = localStorage.getItem('currentGuestId');
@@ -555,6 +563,53 @@ function updateAnnouncementUI() {
     }
 }
 
+// CEO PROFILE LOGIC
+function saveCEOProfile(event) {
+    event.preventDefault();
+    ceoData = {
+        ...ceoData,
+        name: document.getElementById('ceoName').value,
+        title: document.getElementById('ceoTitle').value,
+        quote: document.getElementById('ceoQuote').value,
+        bio: document.getElementById('ceoBio').value,
+        image: document.getElementById('adminCeoPreview').src
+    };
+    localStorage.setItem('ceoData', JSON.stringify(ceoData));
+    updateCEODisplay();
+    showToast("CEO Profile synchronized successfully!");
+    logActivity("Admin updated CEO public profile", 'info');
+}
+
+function handleCeoImage(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            document.getElementById('adminCeoPreview').src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+function updateCEODisplay() {
+    if (window.location.pathname.includes('admin.html')) {
+        const preview = document.getElementById('adminCeoPreview');
+        if (preview) preview.src = ceoData.image;
+    } else {
+        const img = document.getElementById('ceoDisplayImage');
+        const name = document.getElementById('ceoDisplayName');
+        const title = document.getElementById('ceoDisplayTitle');
+        const quote = document.getElementById('ceoDisplayQuote');
+        const bio = document.getElementById('ceoDisplayBio');
+        
+        if (img) img.src = ceoData.image;
+        if (name) name.innerText = ceoData.name;
+        if (title) title.innerText = ceoData.title;
+        if (quote) quote.innerText = ceoData.quote;
+        if (bio) bio.innerText = ceoData.bio;
+    }
+}
+
 // OTHER FUNCTIONS
 async function fetchApiCakes() {
     try {
@@ -940,7 +995,7 @@ function switchAdminTab(tabName) {
     document.querySelectorAll('.sidebar-nav li').forEach(li => li.classList.remove('active'));
     const nav = document.getElementById(`nav-${tabName}`);
     if (nav) nav.classList.add('active');
-    const views = ['dashboard', 'products', 'users', 'messages', 'orders', 'settings'];
+    const views = ['dashboard', 'products', 'users', 'messages', 'orders', 'settings', 'profile'];
     views.forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.style.display = tabName === v ? 'block' : 'none';
@@ -949,6 +1004,13 @@ function switchAdminTab(tabName) {
     if (tabName === 'users') renderUsers();
     if (tabName === 'orders') renderOrders();
     if (tabName === 'dashboard') { updateDashboardStats(); renderActivities(); }
+    if (tabName === 'profile') {
+        document.getElementById('ceoName').value = ceoData.name;
+        document.getElementById('ceoTitle').value = ceoData.title;
+        document.getElementById('ceoQuote').value = ceoData.quote;
+        document.getElementById('ceoBio').value = ceoData.bio;
+        document.getElementById('adminCeoPreview').src = ceoData.image;
+    }
     if (tabName === 'settings') {
         document.getElementById('bankName').value = bankDetails.name;
         document.getElementById('accNumber').value = bankDetails.accNumber;
@@ -1099,6 +1161,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderActivities();
     updateMaintenanceUI();
     updateAnnouncementUI();
+    updateCEODisplay();
 
     // Smooth Scroll for all internal links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {

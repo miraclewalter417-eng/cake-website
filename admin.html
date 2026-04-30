@@ -27,6 +27,7 @@
                 <li id="nav-users"><a href="javascript:void(0)" onclick="switchAdminTab('users')"><i class="fas fa-users"></i> Users</a></li>
                 <li id="nav-messages"><a href="javascript:void(0)" onclick="switchAdminTab('messages')"><i class="fas fa-envelope"></i> Messages <span class="msg-count" id="msgCount">0</span></a></li>
                 <li id="nav-settings"><a href="javascript:void(0)" onclick="switchAdminTab('settings')"><i class="fas fa-cog"></i> Settings</a></li>
+                <li id="nav-profile"><a href="javascript:void(0)" onclick="switchAdminTab('profile')"><i class="fas fa-user-circle"></i> Profile</a></li>
                 <li><a href="index.html"><i class="fas fa-globe"></i> View Site</a></li>
             </ul>
         </aside>
@@ -208,6 +209,52 @@
                             <button type="submit" class="btn-primary w-100">Update Broadcast</button>
                         </form>
                     </div>
+                </div>
+            </div>
+            
+            <!-- Profile View -->
+            <div id="view-profile" style="display: none;">
+                <header class="admin-header">
+                    <div class="admin-header-left">
+                        <button class="mobile-toggle admin-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                        <h2>CEO Profile Management</h2>
+                    </div>
+                </header>
+
+                <div class="admin-card" style="max-width: 800px; margin: 20px auto; background: var(--surface-color); padding: 40px; border-radius: 30px; border: 1px solid var(--border-color);">
+                    <form onsubmit="saveCEOProfile(event)">
+                        <div style="display: flex; gap: 40px; margin-bottom: 40px; align-items: center; flex-wrap: wrap;">
+                            <div style="position: relative;">
+                                <img id="adminCeoPreview" src="" alt="CEO" style="width: 180px; height: 180px; border-radius: 40px 40px 100px 40px; object-fit: cover; border: 3px solid var(--primary-color); box-shadow: 0 20px 50px rgba(0,0,0,0.1);">
+                                <label for="ceoImageUpload" style="position: absolute; bottom: -10px; right: -10px; background: var(--primary-color); color: #fff; width: 50px; height: 50px; border-radius: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 4px solid var(--bg-color); box-shadow: 0 10px 20px rgba(127, 85, 57, 0.3);">
+                                    <i class="fas fa-camera"></i>
+                                </label>
+                                <input type="file" id="ceoImageUpload" style="display: none;" onchange="handleCeoImage(event)">
+                            </div>
+                            <div style="flex: 1; min-width: 300px;">
+                                <div class="form-group" style="margin-bottom: 25px;">
+                                    <label style="display: block; margin-bottom: 10px; font-weight: 600; color: var(--text-primary);">Founder Name</label>
+                                    <input type="text" id="ceoName" required style="width: 100%; padding: 15px; background: rgba(0,0,0,0.03); border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-primary);">
+                                </div>
+                                <div class="form-group">
+                                    <label style="display: block; margin-bottom: 10px; font-weight: 600; color: var(--text-primary);">Professional Title</label>
+                                    <input type="text" id="ceoTitle" required style="width: 100%; padding: 15px; background: rgba(0,0,0,0.03); border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-primary);">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 25px;">
+                            <label style="display: block; margin-bottom: 10px; font-weight: 600; color: var(--text-primary);">Inspirational Quote</label>
+                            <textarea id="ceoQuote" rows="2" required style="width: 100%; padding: 15px; background: rgba(0,0,0,0.03); border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-primary); font-style: italic;"></textarea>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 35px;">
+                            <label style="display: block; margin-bottom: 10px; font-weight: 600; color: var(--text-primary);">Full Biography</label>
+                            <textarea id="ceoBio" rows="6" required style="width: 100%; padding: 15px; background: rgba(0,0,0,0.03); border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-primary); line-height: 1.6;"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-100" style="padding: 18px; font-size: 1.1rem; font-weight: 600; letter-spacing: 1px;">Synchronize Public Profile</button>
+                    </form>
                 </div>
             </div>
 

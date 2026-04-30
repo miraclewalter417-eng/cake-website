@@ -424,6 +424,105 @@ body.announcement-active .navbar {
     color: #000;
 }
 
+/* Founder Section */
+.founder-section {
+    padding: 120px 20px;
+    background: var(--surface-color);
+}
+
+.founder-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.founder-image {
+    flex: 1;
+    position: relative;
+}
+
+.founder-image img {
+    width: 100%;
+    border-radius: 40px 40px 200px 40px;
+    box-shadow: 0 40px 100px rgba(44, 24, 16, 0.2);
+    border: 1px solid var(--border-color);
+}
+
+.founder-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--primary-color);
+    color: #fff;
+    padding: 20px 35px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(127, 85, 57, 0.3);
+}
+
+.founder-badge h4 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+}
+
+.founder-badge p {
+    margin: 0;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+.founder-content {
+    flex: 1.2;
+}
+
+.founder-content blockquote {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin: 0 0 40px 0;
+    font-style: italic;
+    position: relative;
+}
+
+.founder-content blockquote::before {
+    content: '"';
+    position: absolute;
+    top: -40px;
+    left: -20px;
+    font-size: 8rem;
+    color: var(--primary-color);
+    opacity: 0.1;
+    font-family: serif;
+}
+
+.founder-content p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+.founder-signature img {
+    height: 60px;
+    opacity: 0.8;
+    filter: sepia(1) saturate(2) hue-rotate(320deg);
+}
+
+@media (max-width: 1024px) {
+    .founder-container {
+        flex-direction: column;
+        gap: 60px;
+    }
+    .founder-image {
+        max-width: 500px;
+    }
+}
+
 /* Footer */
 footer {
     text-align: center;
