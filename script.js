@@ -9,22 +9,40 @@ const initialCakes = [
     },
     {
         id: 2,
-        name: "Vanilla Blossom",
+        name: "Vanilla Blossom Tart",
         price: 35000,
         image: "assets/cake2.png",
-        description: "Delicate vanilla bean cake adorned with edible spring flowers and silken buttercream."
+        description: "Delicate vanilla bean tart adorned with edible spring flowers and silken buttercream."
     },
     {
         id: 3,
-        name: "Crimson Velvet Tier",
+        name: "Crimson Velvet Wedding Tier",
         price: 55000,
         image: "assets/cake3.png",
-        description: "Luxurious multi-tiered red velvet cake enveloped in rich, tangy cream cheese frosting."
+        description: "Luxurious multi-tiered red velvet wedding cake enveloped in rich, tangy cream cheese frosting."
+    },
+    {
+        id: 4,
+        name: "Decadent Chocolate Ganache",
+        price: 45000,
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=300",
+        description: "Rich dark chocolate layers with a smooth, glossy Belgian chocolate ganache."
+    },
+    {
+        id: 5,
+        name: "Vegan Raspberry Cloud",
+        price: 32000,
+        image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&q=80&w=300",
+        description: "100% plant-based almond sponge with whipped coconut cream and fresh vegan raspberry puree."
     }
 ];
 
 // Global state
-let localCakes = JSON.parse(localStorage.getItem('cakes')) || initialCakes;
+let localCakes = JSON.parse(localStorage.getItem('cakes'));
+if (!localCakes || localCakes.length < 5) {
+    localCakes = initialCakes;
+    localStorage.setItem('cakes', JSON.stringify(localCakes));
+}
 let apiCakes = [];
 let filteredCakes = [];
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
@@ -651,10 +669,43 @@ let searchTimeout;
 function searchCakes() {
     const query = document.getElementById('cakeSearch') ? document.getElementById('cakeSearch').value.toLowerCase().trim() : '';
     
+    // Dynamic Suggestions Dropdown
+    const suggBox = document.getElementById('searchSuggestions');
+    if (suggBox) {
+        if (query.length > 0) {
+            const matches = [...localCakes, ...apiCakes]
+                .filter(c => c.name.toLowerCase().includes(query))
+                .slice(0, 4);
+            
+            if (matches.length > 0) {
+                suggBox.innerHTML = matches.map(c => `
+                    <div style="padding: 10px 15px; cursor: pointer; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 10px; color: var(--text-primary); transition: background 0.2s;" onmouseover="this.style.background='var(--surface-hover)'" onmouseout="this.style.background='transparent'" onclick="document.getElementById('cakeSearch').value='${c.name.replace(/'/g, "\\'")}'; searchCakes(); document.getElementById('searchSuggestions').style.display='none';">
+                        <img src="${c.image}" onerror="this.src='https://via.placeholder.com/30'" style="width: 30px; height: 30px; border-radius: 5px; object-fit: cover;">
+                        <span style="font-weight: 500;">${c.name}</span>
+                    </div>
+                `).join('');
+                suggBox.style.display = 'block';
+            } else {
+                suggBox.style.display = 'none';
+            }
+        } else {
+            suggBox.style.display = 'none';
+        }
+    }
+    
     if (searchTimeout) clearTimeout(searchTimeout);
     searchTimeout = setTimeout(() => {
         fetchGlobalCakes(query || 'cake');
     }, 600);
+}
+
+function filterCategory(category) {
+    if (document.getElementById('cakeSearch')) {
+        document.getElementById('cakeSearch').value = category === 'cake' ? '' : category;
+        const suggBox = document.getElementById('searchSuggestions');
+        if (suggBox) suggBox.style.display = 'none';
+        searchCakes();
+    }
 }
 
 function updateAllCakes() {
@@ -1272,4 +1323,16 @@ document.addEventListener('DOMContentLoaded', () => {
             else e.target.classList.remove('active'); // fallback
         }
     });
+});
+
+// Scroll Event for Back to Top Button
+window.addEventListener('scroll', () => {
+    const btn = document.getElementById('backToTop');
+    if (btn) {
+        if (window.scrollY > 300) {
+            btn.classList.add('show');
+        } else {
+            btn.classList.remove('show');
+        }
+    }
 });

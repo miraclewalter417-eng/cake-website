@@ -29,7 +29,6 @@
                 <li id="nav-products"><a href="javascript:void(0)" onclick="switchAdminTab('products')"><i class="fas fa-cake-candles"></i> Products</a></li>
                 <li id="nav-orders"><a href="javascript:void(0)" onclick="switchAdminTab('orders')"><i class="fas fa-receipt"></i> Orders <span class="msg-count" id="orderCount" style="background: var(--primary-color); color: #fff;">0</span></a></li>
                 <li id="nav-users"><a href="javascript:void(0)" onclick="switchAdminTab('users')"><i class="fas fa-users"></i> Users</a></li>
-                <li id="nav-messages"><a href="javascript:void(0)" onclick="switchAdminTab('messages')"><i class="fas fa-envelope"></i> Messages <span class="msg-count" id="msgCount">0</span></a></li>
                 <li id="nav-settings"><a href="javascript:void(0)" onclick="switchAdminTab('settings')"><i class="fas fa-cog"></i> Settings</a></li>
                 <li id="nav-profile"><a href="javascript:void(0)" onclick="switchAdminTab('profile')"><i class="fas fa-user-circle"></i> Profile</a></li>
                 <li><a href="index.html"><i class="fas fa-globe"></i> View Site</a></li>
@@ -316,55 +315,6 @@
                 </div>
             </div>
 
-            <!-- Messages View (Professional Chat UI) -->
-            <div id="view-messages" style="display: none;">
-                <header class="admin-header">
-                    <div class="admin-header-left">
-                        <button class="mobile-toggle admin-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
-                        <h2>Customer Support Chat</h2>
-                    </div>
-                </header>
-                
-                <div class="admin-chat-container">
-                    <div class="chat-sidebar">
-                        <div class="chat-list-header">Active Conversations</div>
-                        <div class="user-list" id="admin-user-list">
-                            <!-- User list will be injected here -->
-                        </div>
-                    </div>
-                    
-                    <div class="chat-main" id="chat-main-view">
-                        <div id="no-chat-selected" style="flex: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; color: var(--text-secondary);">
-                            <i class="fas fa-comments" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.2;"></i>
-                            <p>Select a conversation to start chatting</p>
-                        </div>
-                        
-                        <div id="active-chat" style="display: none; flex: 1; flex-direction: column;">
-                            <div class="chat-main-header">
-                                <div style="display: flex; align-items: center; gap: 15px;">
-                                    <div class="user-avatar" id="active-user-avatar">U</div>
-                                    <div class="user-info">
-                                        <h5 id="active-user-name">Customer Name</h5>
-                                        <p style="color: #2ecc71;">Online</p>
-                                    </div>
-                                </div>
-                                <button class="btn-icon" onclick="deleteChatUser(activeChatUserId)" title="Delete Conversation" style="background: rgba(231, 76, 60, 0.1); color: #e74c3c; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
-                                    <i class="fas fa-trash-alt"></i>
-                                </button>
-                            </div>
-                            
-                            <div class="chat-main-messages" id="admin-chat-history">
-                                <!-- Chat messages will be injected here -->
-                            </div>
-                            
-                            <form class="chat-input-area" onsubmit="handleAdminReply(event)">
-                                <input type="text" id="adminReplyMsg" placeholder="Type your reply..." required>
-                                <button type="submit" class="btn-primary">Send <i class="fas fa-paper-plane" style="margin-left: 5px;"></i></button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </main>
     </div>
 
@@ -429,7 +379,6 @@
             </div>
         </div>
     </div>
-gvit 
     <!-- Firebase Integration -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";

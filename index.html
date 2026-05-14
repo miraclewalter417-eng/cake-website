@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lumière Confections | Premium Cakes</title>
+    <title>Ly's Kreme | Premium Cakes</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -12,7 +12,7 @@
     <!-- Page Loader -->
     <div id="pageLoader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); z-index: 1000000; display: flex; align-items: center; justify-content: center; flex-direction: column;">
         <div class="loader-spinner" style="width: 60px; height: 60px; border: 3px solid rgba(127, 85, 57, 0.1); border-top-color: var(--primary-color); border-radius: 50%; animation: spin 1s ease-in-out infinite;"></div>
-        <div style="margin-top: 20px; font-family: var(--font-heading); font-size: 1.8rem; color: var(--text-primary); letter-spacing: 4px; text-transform: uppercase;">Lumière</div>
+        <div style="margin-top: 20px; font-family: var(--font-heading); font-size: 1.8rem; color: var(--text-primary); letter-spacing: 4px; text-transform: uppercase;">Ly's Kreme</div>
     </div>
     <!-- Global Announcement Bar -->
     <div id="globalAnnouncement" style="display: none; position: fixed; top: 0; left: 0; width: 100%; z-index: 2000; text-align: center; padding: 12px 20px; font-weight: 500; font-size: 0.95rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
@@ -29,7 +29,7 @@
                 <i class="fas fa-gem"></i>
             </div>
             <h1 style="font-family: var(--font-heading); font-size: clamp(2.5rem, 8vw, 3.8rem); margin-bottom: 20px; color: var(--text-primary); line-height: 1.1;">Curating<br><span style="color: var(--primary-color); font-style: italic;">Perfection</span></h1>
-            <p style="color: var(--text-secondary); line-height: 1.8; font-size: 1.15rem; margin-bottom: 40px;">The Lumière Confections gallery is currently undergoing an exclusive upgrade. Our digital storefront will return shortly with an enhanced, premium experience.</p>
+            <p style="color: var(--text-secondary); line-height: 1.8; font-size: 1.15rem; margin-bottom: 40px;">The Ly's Kreme gallery is currently undergoing an exclusive upgrade. Our digital storefront will return shortly with an enhanced, premium experience.</p>
             
             <div style="display: flex; gap: 15px; justify-content: center; margin-bottom: 40px;">
                 <span style="display: block; width: 10px; height: 10px; background: var(--primary-color); border-radius: 50%; animation: pulseDots 1.5s infinite;"></span>
@@ -38,7 +38,7 @@
             </div>
 
             <div style="border-top: 1px solid rgba(0,0,0,0.05); padding-top: 30px;">
-                <p style="font-size: 0.8rem; color: var(--primary-color); letter-spacing: 4px; text-transform: uppercase; font-weight: 600;">Lumière Confections</p>
+                <p style="font-size: 0.8rem; color: var(--primary-color); letter-spacing: 4px; text-transform: uppercase; font-weight: 600;">Ly's Kreme</p>
             </div>
         </div>
         <style>
@@ -47,7 +47,7 @@
         </style>
     </div>
     <nav class="navbar">
-        <div class="logo">Lumière</div>
+        <div class="logo">Ly's Kreme</div>
         <button class="mobile-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
         <ul class="nav-links" id="navLinks">
             <li><a href="#home">Home</a></li>
@@ -97,7 +97,7 @@
                         <i class="fas fa-eye toggle-password" onclick="togglePasswordVisibility('authPass', this)" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-secondary); transition: var(--transition);"></i>
                     </div>
                 </div>
-                <button type="submit" class="btn-primary w-100" id="authSubmitBtn">Join Lumière</button>
+                <button type="submit" class="btn-primary w-100" id="authSubmitBtn">Join Ly's Kreme</button>
             </form>
         </div>
     </div>
@@ -153,16 +153,20 @@
     <section id="menu" class="menu-section">
         <h2 class="section-title animate-on-scroll">Signature Collection</h2>
         
-        <div class="search-container animate-on-scroll" style="margin-bottom: 20px;">
-            <div class="search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" id="cakeSearch" placeholder="Search for your favorite cake..." onkeyup="searchCakes()">
+        <div class="search-container animate-on-scroll" style="margin-bottom: 10px; position: relative;">
+            <div class="search-box" style="border-radius: 50px; background: rgba(255,255,255,0.8); border: 1px solid var(--border-color); box-shadow: 0 5px 15px rgba(139, 90, 43, 0.05);">
+                <i class="fas fa-search" style="color: var(--primary-color);"></i>
+                <input type="text" id="cakeSearch" placeholder="Search for your favorite cake..." onkeyup="searchCakes()" autocomplete="off">
+            </div>
+            <!-- Search Suggestions Dropdown -->
+            <div id="searchSuggestions" style="display: none; position: absolute; top: 110%; left: 0; right: 0; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); z-index: 100; max-height: 250px; overflow-y: auto; text-align: left;">
             </div>
         </div>
 
-        <!-- NEW CATEGORY FILTERS -->
-        <div class="category-filters animate-on-scroll" style="display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; flex-wrap: wrap;">
-            <button class="btn-filter active" onclick="filterCategory('cake')">All Signatures</button>
+        <!-- Suggestion Tags -->
+        <div class="suggestion-tags animate-on-scroll" style="display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; align-items: center; font-size: 0.9rem;">
+            <span style="color: var(--text-secondary); font-size: 0.85rem; margin-right: 5px;"><i class="fas fa-lightbulb" style="color: var(--primary-color);"></i> Suggested:</span>
+            <button class="btn-filter" onclick="filterCategory('cake')">All Signatures</button>
             <button class="btn-filter" onclick="filterCategory('chocolate')">Chocolate</button>
             <button class="btn-filter" onclick="filterCategory('wedding')">Wedding</button>
             <button class="btn-filter" onclick="filterCategory('tart')">Tarts</button>
@@ -187,7 +191,7 @@
             <div class="about-content animate-on-scroll">
                 <span class="sub-title">Our Story</span>
                 <h2>Crafting Moments of Pure Elegance</h2>
-                <p>Founded on the principles of classical French pastry and modern architectural design, Lumière Confections is more than a bakery. We are a studio where sugar and flour meet imagination.</p>
+                <p>Founded on the principles of classical French pastry and modern architectural design, Ly's Kreme is more than a bakery. We are a studio where sugar and flour meet imagination.</p>
                 <div class="about-features">
                     <div class="feat-item">
                         <i class="fas fa-gem"></i>
@@ -212,9 +216,9 @@
     <section class="founder-section">
         <div class="founder-container">
             <div class="founder-image animate-on-scroll">
-                <img id="ceoDisplayImage" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" alt="Founder of Lumière">
+                <img id="ceoDisplayImage" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" alt="Founder of Ly's Kreme">
                 <div class="founder-badge">
-                    <h4 id="ceoDisplayName">Isabella Lumière</h4>
+                    <h4 id="ceoDisplayName">Isabella Ly</h4>
                     <p id="ceoDisplayTitle">Founder & Master Pâtissier</p>
                 </div>
             </div>
@@ -286,7 +290,7 @@
                     <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                 </div>
                 <div class="test-quote"><i class="fas fa-quote-left"></i></div>
-                <p>"Lumière Confections handled our wedding cake with such grace. It was truly a work of art."</p>
+                <p>"Ly's Kreme handled our wedding cake with such grace. It was truly a work of art."</p>
                 <div class="test-author">
                     <img src="https://i.pravatar.cc/150?u=a04258114e29026702d" alt="Client">
                     <div>
@@ -340,45 +344,20 @@
         </div>
     </section>
 
-    <!-- Floating Contact Buttons -->
-    <div style="position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 2500;">
-        <a href="https://wa.me/2347086300752" target="_blank" class="contact-float" style="position: relative; inset: auto; background: #25D366; color: white;" title="Chat on WhatsApp">
-            <i class="fab fa-whatsapp" style="font-size: 1.8rem;"></i>
-        </a>
-        <div class="contact-float" id="contactFloat" onclick="toggleContactPopup()" style="position: relative; inset: auto;" title="Lumière Live Chat">
-            <i class="fas fa-comment-dots" style="font-size: 1.5rem;"></i>
-        </div>
-    </div>
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
 
-    <!-- Contact Popup (Chat Interface) -->
-    <div class="contact-popup" id="contactPopup">
-        <div class="contact-popup-header">
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <div class="user-avatar" style="width: 30px; height: 30px; font-size: 0.8rem;">LC</div>
-                <h4>Lumière Chat</h4>
-            </div>
-            <button onclick="toggleContactPopup()"><i class="fas fa-times"></i></button>
-        </div>
-        <div class="contact-popup-body">
-            <div class="chat-messages" id="userChatHistory">
-                <div class="chat-bubble admin">
-                    Hello! How can we help you today?
-                    <span class="chat-time">Just now</span>
-                </div>
-            </div>
-            <form id="contactForm" onsubmit="handleContactSubmit(event)">
-                <div class="chat-input-area" style="padding: 0; border: none;">
-                    <input type="text" id="contactMsg" placeholder="Type a message..." required>
-                    <button type="submit" class="btn-primary" style="padding: 10px 15px;"><i class="fas fa-paper-plane"></i></button>
-                </div>
-            </form>
-        </div>
-    </div>
+    <!-- Floating Contact Button -->
+    <a href="https://wa.me/2347086300752" target="_blank" class="contact-float" style="position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2500; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3); transition: transform 0.3s ease;" title="Chat on WhatsApp" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+        <i class="fab fa-whatsapp" style="font-size: 2rem;"></i>
+    </a>
 
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-about">
-                <h3>Lumière<span>.</span></h3>
+                <h3>Ly's Kreme<span>.</span></h3>
                 <p>Bringing artisanal elegance to your most extraordinary celebrations. Every cake is a bespoke masterpiece crafted with passion.</p>
                 <div class="social-links">
                     <a href="#"><i class="fab fa-instagram"></i></a>
@@ -416,7 +395,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Lumière Confections. Designed for the Extraordinary.</p>
+            <p>&copy; 2026 Ly's Kreme. Designed for the Extraordinary.</p>
         </div>
     </footer>
 

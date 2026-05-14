@@ -1,15 +1,15 @@
 :root {
-    /* Ultra-Luxury Dark Gold Theme */
-    --bg-color: #030303; /* Vantablack */
-    --surface-color: #0c0c0c; /* Deep Charcoal */
-    --surface-hover: #161616;
-    --primary-color: #D4AF37; /* Metallic Gold */
-    --primary-hover: #F8E297; /* Soft Champagne */
-    --text-primary: #F5F5F5; /* Crisp White */
-    --text-secondary: #9E9E9E; /* Silver */
-    --border-color: rgba(212, 175, 55, 0.15); /* Subtle Gold */
-    --glass-bg: rgba(3, 3, 3, 0.85);
-    --glass-border: rgba(212, 175, 55, 0.25);
+    /* Luxury Muted Caramel & Brown Theme */
+    --bg-color: #F4EBE1; /* Muted Caramel/Beige */
+    --surface-color: #E8DCCB; /* Cool Taupe/Almond */
+    --surface-hover: #DBCDBA;
+    --primary-color: #704214; /* Deep Chocolate Brown */
+    --primary-hover: #5A3510; /* Darker Espresso */
+    --text-primary: #3E2723; /* Very Dark Espresso */
+    --text-secondary: #5D4037; /* Medium Warm Brown */
+    --border-color: rgba(112, 66, 20, 0.15); /* Subtle Chocolate */
+    --glass-bg: rgba(244, 235, 225, 0.85);
+    --glass-border: rgba(112, 66, 20, 0.2);
     
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Outfit', sans-serif;
@@ -36,8 +36,8 @@ body {
     line-height: 1.6;
     overflow-x: hidden;
     background-image: 
-        radial-gradient(circle at 15% 50%, rgba(212, 175, 55, 0.03), transparent 25%),
-        radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.04), transparent 25%);
+        radial-gradient(circle at 15% 50%, rgba(112, 66, 20, 0.04), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(112, 66, 20, 0.05), transparent 25%);
 }
 
 /* Navbar & Header */
@@ -156,7 +156,7 @@ body.announcement-active .navbar {
     padding: 120px 8% 60px;
     position: relative;
     overflow: hidden;
-    background: radial-gradient(circle at 70% 40%, rgba(212, 175, 55, 0.08), transparent 60%);
+    background: radial-gradient(circle at 70% 40%, rgba(112, 66, 20, 0.08), transparent 60%);
 }
 
 .hero-content {
@@ -231,7 +231,7 @@ body.announcement-active .navbar {
     position: absolute;
     width: clamp(300px, 50vw, 500px);
     height: clamp(300px, 50vw, 500px);
-    background: radial-gradient(circle, rgba(212, 175, 55, 0.15), transparent 70%);
+    background: radial-gradient(circle, rgba(112, 66, 20, 0.15), transparent 70%);
     border-radius: 50%;
     filter: blur(80px);
     z-index: 1;
@@ -392,8 +392,8 @@ body.announcement-active .navbar {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--primary-color), #b8860b);
-    color: #000;
+    background: var(--primary-color);
+    color: #fff;
     padding: 15px 35px;
     border-radius: 100px;
     font-weight: 700;
@@ -401,15 +401,15 @@ body.announcement-active .navbar {
     border: none;
     cursor: pointer;
     transition: var(--transition);
-    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+    box-shadow: 0 10px 20px rgba(139, 90, 43, 0.2);
     text-transform: uppercase;
     letter-spacing: 1px;
 }
 
 .btn-primary:hover {
-    background: linear-gradient(135deg, var(--primary-hover), var(--primary-color));
+    background: var(--primary-hover);
     transform: translateY(-4px);
-    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
+    box-shadow: 0 15px 30px rgba(139, 90, 43, 0.4);
 }
 
 .btn-filter {
@@ -428,10 +428,42 @@ body.announcement-active .navbar {
 
 .btn-filter:hover, .btn-filter.active {
     background: var(--primary-color);
-    color: #000;
+    color: #fff;
     border-color: var(--primary-color);
-    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+    box-shadow: 0 5px 15px rgba(139, 90, 43, 0.2);
     transform: translateY(-2px);
+}
+
+/* Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: 105px;
+    right: 35px;
+    background: var(--primary-color);
+    color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(139, 90, 43, 0.3);
+    z-index: 2400;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--primary-hover);
+    transform: translateY(-5px);
 }
 
 .btn-outline {
@@ -2160,6 +2192,16 @@ footer {
 
     .testimonials-grid {
         grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        max-width: 100%;
+        padding: 5px 15px;
+    }
+
+    .btn-filter {
+        padding: 6px 15px;
+        font-size: 0.8rem;
     }
 
     /* Admin Responsiveness shifted to 1024px for tablets */
