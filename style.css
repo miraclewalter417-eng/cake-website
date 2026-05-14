@@ -412,6 +412,28 @@ body.announcement-active .navbar {
     box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
 }
 
+.btn-filter {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 8px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.btn-filter:hover, .btn-filter.active {
+    background: var(--primary-color);
+    color: #000;
+    border-color: var(--primary-color);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+    transform: translateY(-2px);
+}
+
 .btn-outline {
     display: inline-flex;
     align-items: center;

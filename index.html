@@ -153,11 +153,20 @@
     <section id="menu" class="menu-section">
         <h2 class="section-title animate-on-scroll">Signature Collection</h2>
         
-        <div class="search-container animate-on-scroll">
+        <div class="search-container animate-on-scroll" style="margin-bottom: 20px;">
             <div class="search-box">
                 <i class="fas fa-search"></i>
                 <input type="text" id="cakeSearch" placeholder="Search for your favorite cake..." onkeyup="searchCakes()">
             </div>
+        </div>
+
+        <!-- NEW CATEGORY FILTERS -->
+        <div class="category-filters animate-on-scroll" style="display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; flex-wrap: wrap;">
+            <button class="btn-filter active" onclick="filterCategory('cake')">All Signatures</button>
+            <button class="btn-filter" onclick="filterCategory('chocolate')">Chocolate</button>
+            <button class="btn-filter" onclick="filterCategory('wedding')">Wedding</button>
+            <button class="btn-filter" onclick="filterCategory('tart')">Tarts</button>
+            <button class="btn-filter" onclick="filterCategory('vegan')">Vegan</button>
         </div>
 
         <div class="cake-grid" id="customer-cake-grid">
@@ -245,6 +254,9 @@
         <h2 class="section-title animate-on-scroll">Words from the Elite</h2>
         <div class="testimonials-grid">
             <div class="testimonial-card animate-on-scroll">
+                <div style="color: var(--primary-color); margin-bottom: 15px; font-size: 0.9rem;">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
                 <div class="test-quote"><i class="fas fa-quote-left"></i></div>
                 <p>"The Emerald Velvet cake was the highlight of our gala. Absolute perfection in both taste and design."</p>
                 <div class="test-author">
@@ -256,6 +268,9 @@
                 </div>
             </div>
             <div class="testimonial-card animate-on-scroll">
+                <div style="color: var(--primary-color); margin-bottom: 15px; font-size: 0.9rem;">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
                 <div class="test-quote"><i class="fas fa-quote-left"></i></div>
                 <p>"I've never tasted anything quite like the Vanilla Blossom. It's like eating a cloud made of luxury."</p>
                 <div class="test-author">
@@ -267,6 +282,9 @@
                 </div>
             </div>
             <div class="testimonial-card animate-on-scroll">
+                <div style="color: var(--primary-color); margin-bottom: 15px; font-size: 0.9rem;">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
                 <div class="test-quote"><i class="fas fa-quote-left"></i></div>
                 <p>"Lumière Confections handled our wedding cake with such grace. It was truly a work of art."</p>
                 <div class="test-author">
@@ -324,7 +342,7 @@
 
     <!-- Floating Contact Buttons -->
     <div style="position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 2500;">
-        <a href="https://wa.me/2348000000000" target="_blank" class="contact-float" style="position: relative; inset: auto; background: #25D366; color: white;" title="Chat on WhatsApp">
+        <a href="https://wa.me/2347086300752" target="_blank" class="contact-float" style="position: relative; inset: auto; background: #25D366; color: white;" title="Chat on WhatsApp">
             <i class="fab fa-whatsapp" style="font-size: 1.8rem;"></i>
         </a>
         <div class="contact-float" id="contactFloat" onclick="toggleContactPopup()" style="position: relative; inset: auto;" title="Lumière Live Chat">
@@ -408,6 +426,14 @@
             <div class="modal-header">
                 <h3>Finalize Luxury Order</h3>
                 <button class="close-modal" onclick="closeCheckoutModal()"><i class="fas fa-times"></i></button>
+            </div>
+
+            <!-- Checkout Progress Bar -->
+            <div class="checkout-progress" style="display: flex; justify-content: space-between; margin-bottom: 30px; position: relative;">
+                <div style="position: absolute; top: 50%; left: 0; right: 0; height: 2px; background: var(--border-color); z-index: 1;"></div>
+                <div class="progress-step active" style="z-index: 2; background: var(--surface-color); padding: 0 10px; color: var(--primary-color); font-weight: bold; font-size: 0.9rem;"><i class="fas fa-shopping-bag"></i> Cart</div>
+                <div class="progress-step active" style="z-index: 2; background: var(--surface-color); padding: 0 10px; color: var(--primary-color); font-weight: bold; font-size: 0.9rem;"><i class="fas fa-credit-card"></i> Payment</div>
+                <div class="progress-step" id="progress-done" style="z-index: 2; background: var(--surface-color); padding: 0 10px; color: var(--text-secondary); font-size: 0.9rem;"><i class="fas fa-check"></i> Done</div>
             </div>
             
             <div class="checkout-step" id="step-payment">

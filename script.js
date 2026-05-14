@@ -35,7 +35,7 @@ let orders = JSON.parse(localStorage.getItem('orders')) || [];
 let bankDetails = JSON.parse(localStorage.getItem('bankDetails')) || {
     name: "GTBank",
     accNumber: "0123456789",
-    accName: "Lumière Confections Ltd"
+    accName: "Ly's Kreme Ltd"
 };
 let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
 let activities = JSON.parse(localStorage.getItem('activities')) || [
@@ -44,7 +44,7 @@ let activities = JSON.parse(localStorage.getItem('activities')) || [
 let activeChatUserId = null;
 let tempProofImage = null;
 let ceoData = JSON.parse(localStorage.getItem('ceoData')) || {
-    name: "Isabella Lumière",
+    name: "Isabella Ly",
     title: "Founder & Master Pâtissier",
     quote: "A cake is more than a dessert; it's a silent guest that carries the soul of your celebration.",
     bio: "Since our inception in 2012, my mission has been to bridge the gap between fine art and confectionery. Every recipe we develop and every flourish of buttercream is a testament to our commitment to artisanal perfection and the pursuit of sweetness in its purest form.",
@@ -190,7 +190,7 @@ function switchAuthTab(tab) {
     document.getElementById('tab-register').classList.toggle('active', tab === 'register');
     document.getElementById('tab-login').classList.toggle('active', tab === 'login');
     document.getElementById('authTitle').innerText = tab === 'register' ? 'Create Account' : 'Welcome Back';
-    document.getElementById('authSubmitBtn').innerText = tab === 'register' ? 'Join Lumière' : 'Login';
+    document.getElementById('authSubmitBtn').innerText = tab === 'register' ? 'Join Ly\'s Kreme' : 'Login';
     document.getElementById('nameField').style.display = tab === 'register' ? 'block' : 'none';
 }
 
@@ -359,6 +359,11 @@ function submitOrder() {
     // Show Success Step
     document.getElementById('step-payment').style.display = 'none';
     document.getElementById('step-success').style.display = 'block';
+    
+    const progressDone = document.getElementById('progress-done');
+    if (progressDone) {
+        progressDone.style.color = 'var(--primary-color)';
+    }
     
     renderOrders();
     updateDashboardStats();
