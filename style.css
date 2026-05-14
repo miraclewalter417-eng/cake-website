@@ -1,19 +1,20 @@
 :root {
-    --bg-color: #E6D5B8; /* Muted Vintage Cream */
-    --surface-color: #DBC7A2; /* Dimmed Surface */
-    --surface-hover: #D2BD91;
-    --primary-color: #7F5539; /* Warm Cocoa Brown */
-    --primary-hover: #5D4037;
-    --text-primary: #2C1810; /* Deep Espresso */
-    --text-secondary: #4E342E; /* Dark Cocoa */
-    --border-color: rgba(44, 24, 16, 0.2);
-    --glass-bg: rgba(230, 213, 184, 0.85);
-    --glass-border: rgba(127, 85, 57, 0.3);
+    /* Ultra-Luxury Dark Gold Theme */
+    --bg-color: #030303; /* Vantablack */
+    --surface-color: #0c0c0c; /* Deep Charcoal */
+    --surface-hover: #161616;
+    --primary-color: #D4AF37; /* Metallic Gold */
+    --primary-hover: #F8E297; /* Soft Champagne */
+    --text-primary: #F5F5F5; /* Crisp White */
+    --text-secondary: #9E9E9E; /* Silver */
+    --border-color: rgba(212, 175, 55, 0.15); /* Subtle Gold */
+    --glass-bg: rgba(3, 3, 3, 0.85);
+    --glass-border: rgba(212, 175, 55, 0.25);
     
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Outfit', sans-serif;
     
-    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
@@ -34,6 +35,9 @@ body {
     font-family: var(--font-body);
     line-height: 1.6;
     overflow-x: hidden;
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(212, 175, 55, 0.03), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.04), transparent 25%);
 }
 
 /* Navbar & Header */
@@ -152,7 +156,7 @@ body.announcement-active .navbar {
     padding: 120px 8% 60px;
     position: relative;
     overflow: hidden;
-    background: radial-gradient(circle at 70% 30%, rgba(127, 85, 57, 0.05), transparent 50%);
+    background: radial-gradient(circle at 70% 40%, rgba(212, 175, 55, 0.08), transparent 60%);
 }
 
 .hero-content {
@@ -227,9 +231,9 @@ body.announcement-active .navbar {
     position: absolute;
     width: clamp(300px, 50vw, 500px);
     height: clamp(300px, 50vw, 500px);
-    background: radial-gradient(circle, rgba(127, 85, 57, 0.12), transparent 70%);
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.15), transparent 70%);
     border-radius: 50%;
-    filter: blur(60px);
+    filter: blur(80px);
     z-index: 1;
     animation: pulseOrb 8s ease-in-out infinite;
 }
@@ -328,16 +332,17 @@ body.announcement-active .navbar {
 .cake-card {
     background: var(--surface-color);
     border: 1px solid var(--border-color);
-    border-radius: 25px;
+    border-radius: 20px;
     overflow: hidden;
     transition: var(--transition);
     position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 .cake-card:hover {
-    transform: translateY(-15px);
+    transform: translateY(-15px) scale(1.02);
     border-color: var(--primary-color);
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 20px rgba(46, 204, 113, 0.1);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.15);
 }
 
 .cake-image {
@@ -387,7 +392,7 @@ body.announcement-active .navbar {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), #b8860b);
     color: #000;
     padding: 15px 35px;
     border-radius: 100px;
@@ -396,13 +401,15 @@ body.announcement-active .navbar {
     border: none;
     cursor: pointer;
     transition: var(--transition);
-    box-shadow: 0 10px 20px rgba(46, 204, 113, 0.2);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .btn-primary:hover {
-    background: var(--primary-hover);
-    transform: translateY(-3px);
-    box-shadow: 0 15px 30px rgba(46, 204, 113, 0.3);
+    background: linear-gradient(135deg, var(--primary-hover), var(--primary-color));
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
 }
 
 .btn-outline {
@@ -534,8 +541,60 @@ footer {
 
 /* === ADMIN PANEL STYLES === */
 .admin-body {
+    --bg-color: #08080a;
+    --surface-color: #121215;
+    --surface-hover: #1c1c22;
+    --primary-color: #ffffff;
+    --primary-hover: #cccccc;
+    --text-primary: #f5f5f7;
+    --text-secondary: #9090a0;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --glass-bg: rgba(8, 8, 10, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    
     background-color: var(--bg-color);
+    color: var(--text-primary);
+    background-image: radial-gradient(circle at top right, rgba(255,255,255,0.03) 0%, transparent 40%),
+                      radial-gradient(circle at bottom left, rgba(255,255,255,0.02) 0%, transparent 40%);
 }
+
+@keyframes fadeInSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modern-loader {
+    display: flex;
+    gap: 15px;
+}
+.ml-circle {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    animation: pulseLoader 1.5s infinite ease-in-out both;
+}
+.ml-circle:nth-child(1) { animation-delay: -0.32s; }
+.ml-circle:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes pulseLoader {
+    0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
+    40% { transform: scale(1); opacity: 1; box-shadow: 0 0 20px rgba(255,255,255,0.6); }
+}
+
+.admin-main > div {
+    animation: fadeInSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dashboard-card, .stat-card, .admin-table-container, .admin-card {
+    animation: fadeInSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+.dashboard-grid .dashboard-card:nth-child(1) { animation-delay: 0.4s; }
+.dashboard-grid .dashboard-card:nth-child(2) { animation-delay: 0.5s; }
 
 .admin-layout {
     display: flex;
@@ -1020,6 +1079,32 @@ footer {
     display: none;
 }
 
+.sidebar .close-btn {
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    display: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.sidebar .close-btn:hover {
+    color: #e74c3c;
+    transform: rotate(90deg);
+}
+
+/* Cake Grid (Fully Responsive) */
+.cake-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1041,12 +1126,14 @@ footer {
     width: 60px;
     height: 60px;
     border-radius: 12px;
-    background: rgba(197, 160, 89, 0.1);
+    background: rgba(255, 255, 255, 0.05);
     color: var(--primary-color);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: inset 0 0 20px rgba(255,255,255,0.02);
 }
 
 .stat-info h3 {
@@ -1092,8 +1179,14 @@ footer {
     background: rgba(255, 255, 255, 0.02);
 }
 
+.admin-table tbody tr {
+    transition: all 0.3s ease;
+}
+
 .admin-table tbody tr:hover {
-    background: rgba(255, 255, 255, 0.01);
+    background: rgba(255, 255, 255, 0.03);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }
 
 .admin-table img {
@@ -1108,8 +1201,10 @@ footer {
     border-radius: 20px;
     font-size: 0.8rem;
     font-weight: 500;
-    background: rgba(197, 160, 89, 0.1);
-    color: #2ecc71;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 0 10px rgba(255,255,255,0.05);
 }
 
 .action-btns {
@@ -1137,9 +1232,9 @@ footer {
 }
 
 .btn-icon.delete:hover {
-    background: rgba(231, 76, 60, 0.1);
-    color: #e74c3c;
-    border-color: rgba(231, 76, 60, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.3);
 }
 
 /* Dashboard Enhanced UI */
@@ -1229,13 +1324,14 @@ footer {
     width: 40px;
     height: 40px;
     border-radius: 12px;
-    background: rgba(197, 160, 89, 0.1);
+    background: rgba(255, 255, 255, 0.05);
     color: var(--primary-color);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1rem;
     flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.1);
 }
 
 .activity-info p {
@@ -1778,10 +1874,11 @@ footer {
 
 /* Checkout Modal Styles */
 .bank-details-card {
-    background: rgba(46, 204, 113, 0.05);
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-color);
     border-radius: 15px;
     padding: 20px;
+    text-align: left;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -1945,10 +2042,6 @@ footer {
     .about-container, .location-container {
         gap: 40px;
     }
-
-    .cake-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 @media (max-width: 768px) {
@@ -1968,13 +2061,14 @@ footer {
         right: -100%;
         width: 80%;
         height: 100vh;
-        background: var(--surface-color);
+        background: rgba(18, 18, 21, 0.95);
+        backdrop-filter: blur(25px);
         padding: 100px 5%;
-        border-left: 1px solid var(--border-color);
+        border-left: 1px solid rgba(255,255,255,0.05);
         transition: right 0.5s cubic-bezier(0.77, 0.2, 0.05, 1);
         z-index: 1000;
         gap: 30px;
-        box-shadow: -20px 0 50px rgba(44, 24, 16, 0.5);
+        box-shadow: -20px 0 50px rgba(0, 0, 0, 0.8);
     }
     
     .nav-links.active {
@@ -2046,23 +2140,31 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    /* Admin Responsiveness */
+    /* Admin Responsiveness shifted to 1024px for tablets */
+}
+
+@media (max-width: 1024px) {
     .admin-layout {
         flex-direction: column;
     }
 
     .sidebar {
         position: fixed;
-        left: -280px;
+        left: -320px;
         top: 0;
         height: 100vh;
         z-index: 2000;
-        transition: left 0.4s ease;
-        box-shadow: 20px 0 50px rgba(44, 24, 16, 0.5);
+        transition: left 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 20px 0 50px rgba(0, 0, 0, 0.5);
+        width: 300px;
     }
 
     .sidebar.active {
         left: 0;
+    }
+
+    .sidebar .close-btn {
+        display: block;
     }
 
     .admin-main {
@@ -2075,7 +2177,7 @@ footer {
     }
 
     .stats-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     }
 
     .admin-header {
@@ -2084,8 +2186,12 @@ footer {
 
     .admin-table-container {
         overflow-x: auto;
-        margin: 0 -5%;
-        border-radius: 0;
+        margin: 0;
+        border-radius: 15px;
+    }
+    
+    .admin-toggle {
+        display: block !important;
     }
 }
 
@@ -2096,10 +2202,6 @@ footer {
 
     .section-title {
         font-size: 1.8rem;
-    }
-
-    .cake-grid {
-        grid-template-columns: 1fr;
     }
 
     .cart-sidebar {

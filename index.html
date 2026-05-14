@@ -322,9 +322,14 @@
         </div>
     </section>
 
-    <!-- Floating Contact Button -->
-    <div class="contact-float" id="contactFloat" onclick="toggleContactPopup()">
-        <i class="fas fa-comment-dots"></i>
+    <!-- Floating Contact Buttons -->
+    <div style="position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 2500;">
+        <a href="https://wa.me/2348000000000" target="_blank" class="contact-float" style="position: relative; inset: auto; background: #25D366; color: white;" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp" style="font-size: 1.8rem;"></i>
+        </a>
+        <div class="contact-float" id="contactFloat" onclick="toggleContactPopup()" style="position: relative; inset: auto;" title="Lumière Live Chat">
+            <i class="fas fa-comment-dots" style="font-size: 1.5rem;"></i>
+        </div>
     </div>
 
     <!-- Contact Popup (Chat Interface) -->
@@ -382,6 +387,7 @@
                     <li><a href="#">FAQ</a></li>
                 </ul>
             </div>
+            div 
             <div class="footer-links">
                 <h4>Visit Us</h4>
                 <ul>
@@ -458,6 +464,31 @@
             </div>
         </div>
     </div>
+
+    <!-- Firebase Integration -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        
+        // ADD YOUR FIREBASE CREDENTIALS HERE
+        window.firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        try {
+            // Uncomment the lines below to enable Firebase connection
+            // window.firebaseApp = initializeApp(window.firebaseConfig);
+            // window.db = getFirestore(window.firebaseApp);
+            // console.log("Firebase connected successfully");
+        } catch (error) {
+            console.error("Firebase initialization error:", error);
+        }
+    </script>
 
     <script src="script.js"></script>
 </body>

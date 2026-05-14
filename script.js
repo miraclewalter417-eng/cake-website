@@ -611,18 +611,29 @@ function updateCEODisplay() {
 }
 
 // OTHER FUNCTIONS
-async function fetchApiCakes() {
+async function fetchGlobalCakes(query = 'cake') {
     try {
-        const response = await fetch('https://www.themealdb.com/api/json/v1/1/search.php?s=cake');
+        const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`);
         const data = await response.json();
         if (data.meals) {
-            apiCakes = data.meals.map(meal => ({
-                id: 'api-' + meal.idMeal,
-                name: meal.strMeal,
-                price: Math.floor(Math.random() * (10000 - 5000) + 5000) * 5, 
-                image: meal.strMealThumb,
-                description: "Handcrafted dessert featured in our global collection. Pure delight in every bite."
-            }));
+            apiCakes = data.meals.map(meal => {
+                let ingredients = [];
+                for(let i=1; i<=20; i++) {
+                    if(meal[`strIngredient${i}`] && meal[`strIngredient${i}`].trim() !== '') {
+                        ingredients.push(meal[`strIngredient${i}`]);
+                    }
+                }
+                return {
+                    id: 'api-' + meal.idMeal,
+                    name: meal.strMeal,
+                    price: Math.floor(Math.random() * (10000 - 5000) + 5000) * 5, 
+                    image: meal.strMealThumb,
+                    description: "Handcrafted dessert featured in our global collection. Pure delight in every bite.",
+                    ingredients: ingredients
+                };
+            });
+        } else {
+            apiCakes = [];
         }
         updateAllCakes();
     } catch (error) {
@@ -631,8 +642,18 @@ async function fetchApiCakes() {
     }
 }
 
+let searchTimeout;
+function searchCakes() {
+    const query = document.getElementById('cakeSearch') ? document.getElementById('cakeSearch').value.toLowerCase().trim() : '';
+    
+    if (searchTimeout) clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+        fetchGlobalCakes(query || 'cake');
+    }, 600);
+}
+
 function updateAllCakes() {
-    const query = document.getElementById('cakeSearch') ? document.getElementById('cakeSearch').value.toLowerCase() : '';
+    const query = document.getElementById('cakeSearch') ? document.getElementById('cakeSearch').value.toLowerCase().trim() : '';
     filteredCakes = [...localCakes, ...apiCakes].filter(cake => 
         cake.name.toLowerCase().includes(query) || 
         cake.description.toLowerCase().includes(query)
@@ -646,6 +667,25 @@ function updateAllCakes() {
     renderActivities();
     updateCartUI();
     initScrollAnimations();
+}
+
+function showIngredients(id) {
+    const cake = [...localCakes, ...apiCakes].find(c => c.id == id);
+    if (!cake || !cake.ingredients || cake.ingredients.length === 0) {
+        showToast("Ingredients not available for this item.", "error");
+        return;
+    }
+    
+    const ingList = cake.ingredients.map(ing => `<li style="margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color);"><i class="fas fa-leaf" style="color: var(--primary-color); margin-right: 10px;"></i>${ing}</li>`).join('');
+    
+    showConfirmModal(`Ingredients: ${cake.name}`, '', null);
+    document.getElementById('confirmMessage').innerHTML = `<ul style="text-align: left; list-style: none; padding: 0; max-height: 300px; overflow-y: auto;">${ingList}</ul>`;
+    
+    const confirmBtn = document.getElementById('confirmBtn');
+    if (confirmBtn) {
+        confirmBtn.innerText = 'Close';
+        confirmBtn.onclick = closeConfirmModal;
+    }
 }
 
 function renderCustomerCakes() {
@@ -676,7 +716,10 @@ function renderCustomerCakes() {
                     <p class="cake-desc">${cake.description}</p>
                     <div class="cake-bottom">
                         <span class="cake-price">₦${cake.price.toLocaleString()}</span>
-                        <button class="btn-primary" onclick="event.stopPropagation(); addToCart('${cake.id}')">Add to Cart</button>
+                        <div style="display: flex; gap: 10px;">
+                            ${cake.ingredients && cake.ingredients.length > 0 ? `<button class="btn-icon" title="View Ingredients" onclick="event.stopPropagation(); showIngredients('${cake.id}')" style="border-color: var(--primary-color); color: var(--primary-color);"><i class="fas fa-leaf"></i></button>` : ''}
+                            <button class="btn-primary" onclick="event.stopPropagation(); addToCart('${cake.id}')" style="padding: 10px 20px; font-size: 0.9rem;">Add to Cart</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1155,7 +1198,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 800);
     }
 
-    fetchApiCakes(); 
+    fetchGlobalCakes('cake'); 
     trackVisit(); 
     updateAuthUI(); 
     renderActivities();
